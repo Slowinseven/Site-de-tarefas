@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adicionar Tarefa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Arial', serif; }</style>
+</head>
+<body class="min-h-screen bg-gray-50 flex flex-col items-center justify-start py-10 px-4">
+
+  <header class="w-full text-center mb-10">
+    <h1 class="text-4xl font-bold text-gray-900">Adicionar Tarefa</h1>
+  </header>
+
+  <main class="w-full max-w-md bg-white rounded-3xl shadow-lg p-6">
+    <form action="{{ url_for('adicionar') }}" method="POST" class="flex flex-col gap-4">
+      <input name="titulo" class="w-full border border-gray-300 rounded-xl px-4 py-2 text-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500" type="text" placeholder="Adicionar título..." required>
+      <input name="descricao" class="w-full border border-gray-300 rounded-xl px-4 py-2 text-base placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-500" type="text" placeholder="Adicionar descrição...">
+      
+      <h2 class="font-bold text-2xl mt-4 mb-2 text-gray-800 text-center">Selecionar Prioridade</h2>
+      <div class="flex justify-center gap-4 mb-6">
+        <label class="flex items-center gap-2">
+          <button name="prioridade"value="Alta" class="w-32 rounded-3xl px-5 py-2 bg-red-600 text-white font-semibold text-sm">Alta</button>
+        </label>
+        <label class="flex items-center gap-2">
+          <button name="prioridade" value="media" class="w-32 rounded-3xl px-5 py-2 bg-yellow-500 text-white font-semibold text-sm">Média</button>
+        </label>
+        <label class="flex items-center gap-2">
+          <button name="prioridade" value="baixa" class="w-32 rounded-3xl px-5 py-2 bg-green-600 text-white font-semibold text-sm">Baixa</button>
+        </label>
+      </div>
+
+      <button type="submit" class="bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-md px-6 py-3 rounded-3xl text-lg transition duration-300">
+        Adicionar Tarefa +
+      </button>
+    </form>
+  </main>
+
+</body>
+</html>

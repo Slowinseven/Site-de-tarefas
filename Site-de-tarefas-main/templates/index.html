@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciador de Tarefas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Arial', serif; }</style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Cabeçalho -->
+  <header class="p-5">
+    <h1 class="text-black text-2xl font-bold">Gerenciador de Tarefas</h1>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="grid grid-cols-1 gap-6 p-8 md:grid-cols-3 md:h-90">
+    {% for tarefa in tarefas %}
+      {% if not tarefa.data_conclusao %}
+      <div class="bg-white text-black w-64 h-45 rounded-md flex flex-col shadow p-3 mx-auto">
+        <h2 class="font-bold text-xl">{{ tarefa.titulo }}</h2>
+        <p class="mt-1">{{ tarefa.descricao }}</p>
+        <div class="flex items-center justify-between mt-2">
+          <div class="rounded-2xl px-3 py-1 {% if tarefa.prioridade=='Alta' %}bg-red-700{% elif tarefa.prioridade=='Média' %}bg-yellow-600{% else %}bg-green-600{% endif %} text-white font-bold text-sm">
+            {{ tarefa.prioridade }} prioridade
+          </div>
+          <a href="{{ url_for('excluir', id=tarefa.id) }}" class="text-red-600 font-bold cursor-pointer hover:underline">Excluir</a>
+        </div>
+        <a href="{{ url_for('concluir', id=tarefa.id) }}" class="text-white bg-green-600 w-full h-11 rounded-lg flex mt-3 font-bold items-center justify-center cursor-pointer hover:bg-green-700 transition">
+          Concluir
+        </a>
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    <!-- Botão de Adicionar -->
+    <a href="{{ url_for('adicionar') }}" class="bg-sky-500 hover:bg-sky-600 text-white font-bold shadow p-3 mx-auto rounded-3xl h-12 md:mt-15 cursor-pointer transition duration-300 w-64 text-center flex items-center justify-center">
+      Adicionar Tarefa +
+    </a>
+  </main>
+
+  <!-- Rodapé: Tarefas Concluídas -->
+  <footer class="bg-white py-8 border-t shadow-inner mt-10">
+    <h2 class="font-bold text-2xl md:text-3xl text-center mb-6">Tarefas Concluídas</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full max-w-4xl mx-auto border-collapse">
+        <thead>
+          <tr class="text-sm text-left border-b">
+            <th class="px-5 py-2">Título da tarefa</th>
+            <th class="px-5 py-2">Data de adição</th>
+            <th class="px-5 py-2">Data de conclusão</th>
+            <th class="px-5 py-2">Prioridade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tarefa in tarefas %}
+            {% if tarefa.data_conclusao %}
+            <tr>
+              <td class="px-5 py-2">{{ tarefa.titulo }}</td>
+              <td class="px-5 py-2">{{ tarefa.data_adicao.strftime('%d/%m/%Y') }}</td>
+              <td class="px-5 py-2">{{ tarefa.data_conclusao.strftime('%d/%m/%Y') }}</td>
+              <td class="px-5 py-2">
+                <div class="rounded-2xl px-2 py-1 {% if tarefa.prioridade=='Alta' %}bg-red-700{% elif tarefa.prioridade=='Média' %}bg-yellow-600{% else %}bg-green-600{% endif %} text-white font-bold text-sm text-center">
+                  {{ tarefa.prioridade }} prioridade
+                </div>
+              </td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </footer>
+
+</body>
+</html>
